@@ -10,7 +10,7 @@ class Solution {
                     curr.add(new int[] { i, j });
             }
         }
-        
+        // if(curr.size() == m*n) return 0;
         q.offer(curr);
         int ans = -1;
         while (!q.isEmpty()) {
