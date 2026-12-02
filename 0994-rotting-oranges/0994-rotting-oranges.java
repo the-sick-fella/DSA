@@ -10,10 +10,8 @@ class Solution {
                     curr.add(new int[] { i, j });
             }
         }
-
-        if (!curr.isEmpty())
-            q.offer(curr);
-
+        
+        q.offer(curr);
         int ans = -1;
         while (!q.isEmpty()) {
             ans++;
@@ -30,11 +28,11 @@ class Solution {
                     grid[r][c - 1] = 2;
                     curr.add(new int[] { r, c - 1 });
                 }
-                if (r < m - 1 && grid[r + 1][c] == 1) {
+                if (r < m-1 && grid[r + 1][c] == 1) {
                     grid[r + 1][c] = 2;
                     curr.add(new int[] { r + 1, c });
                 }
-                if (c < n - 1 && grid[r][c + 1] == 1) {
+                if (c < n-1 && grid[r][c + 1] == 1) {
                     grid[r][c + 1] = 2;
                     curr.add(new int[] { r, c + 1 });
                 }
@@ -48,6 +46,6 @@ class Solution {
                     return -1;
             }
         }
-        return ans == -1 ? 0 : ans;
+        return ans;
     }
 }
