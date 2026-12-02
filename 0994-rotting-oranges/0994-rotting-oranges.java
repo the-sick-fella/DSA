@@ -2,50 +2,50 @@ class Solution {
     public int orangesRotting(int[][] grid) {
         int m = grid.length;
         int n = grid[0].length;
-        List<int[]> curr = new ArrayList<>();
-        Queue<List<int[]>> q = new LinkedList<>();
+        Queue<int[]> q = new ArrayDeque<>();
+        int count = 0;
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
                 if (grid[i][j] == 2)
-                    curr.add(new int[] { i, j });
+                    q.offer(new int[] { i, j });
+                else if (grid[i][j] == 1)
+                    count++;
             }
         }
-        // if(curr.size() == m*n) return 0;
-        q.offer(curr);
+
+        if (count == 0)
+            return 0;
+
         int ans = -1;
         while (!q.isEmpty()) {
             ans++;
-            List<int[]> list = q.poll();
-            curr = new ArrayList<>();
-            for (int[] idx : list) {
+            int size = q.size();
+            for (int i = 0; i < size; i++) {
+                int[] idx = q.poll();
                 int r = idx[0];
                 int c = idx[1];
                 if (r > 0 && grid[r - 1][c] == 1) {
+                    count--;
                     grid[r - 1][c] = 2;
-                    curr.add(new int[] { r - 1, c });
+                    q.offer(new int[] { r - 1, c });
                 }
                 if (c > 0 && grid[r][c - 1] == 1) {
+                    count--;
                     grid[r][c - 1] = 2;
-                    curr.add(new int[] { r, c - 1 });
+                    q.offer(new int[] { r, c - 1 });
                 }
-                if (r < m-1 && grid[r + 1][c] == 1) {
+                if (r < m - 1 && grid[r + 1][c] == 1) {
+                    count--;
                     grid[r + 1][c] = 2;
-                    curr.add(new int[] { r + 1, c });
+                    q.offer(new int[] { r + 1, c });
                 }
-                if (c < n-1 && grid[r][c + 1] == 1) {
+                if (c < n - 1 && grid[r][c + 1] == 1) {
+                    count--;
                     grid[r][c + 1] = 2;
-                    curr.add(new int[] { r, c + 1 });
+                    q.offer(new int[] { r, c + 1 });
                 }
             }
-            if (!curr.isEmpty())
-                q.offer(curr);
         }
-        for (int r[] : grid) {
-            for (int val : r) {
-                if (val == 1)
-                    return -1;
-            }
-        }
-        return ans;
+        return count == 0 ? ans : -1;
     }
 }
