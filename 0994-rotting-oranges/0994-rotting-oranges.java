@@ -3,12 +3,14 @@ class Solution {
         int m = grid.length;
         int n = grid[0].length;
         Queue<int[]> q = new ArrayDeque<>();
+        boolean rotten[][] = new boolean[m][n];
         int count = 0;
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
-                if (grid[i][j] == 2)
+                if (grid[i][j] == 2) {
                     q.offer(new int[] { i, j });
-                else if (grid[i][j] == 1)
+                    rotten[i][j] = true;
+                } else if (grid[i][j] == 1)
                     count++;
             }
         }
@@ -24,24 +26,24 @@ class Solution {
                 int[] idx = q.poll();
                 int r = idx[0];
                 int c = idx[1];
-                if (r > 0 && grid[r - 1][c] == 1) {
+                if (r > 0 && grid[r - 1][c] == 1 && !rotten[r - 1][c]) {
                     count--;
-                    grid[r - 1][c] = 2;
+                    rotten[r - 1][c] = true;
                     q.offer(new int[] { r - 1, c });
                 }
-                if (c > 0 && grid[r][c - 1] == 1) {
+                if (c > 0 && grid[r][c - 1] == 1 && !rotten[r][c-1]) {
                     count--;
-                    grid[r][c - 1] = 2;
+                    rotten[r][c - 1] = true;
                     q.offer(new int[] { r, c - 1 });
                 }
-                if (r < m - 1 && grid[r + 1][c] == 1) {
+                if (r < m - 1 && grid[r + 1][c] == 1 && !rotten[r+1][c]) {
                     count--;
-                    grid[r + 1][c] = 2;
+                    rotten[r + 1][c] = true;
                     q.offer(new int[] { r + 1, c });
                 }
-                if (c < n - 1 && grid[r][c + 1] == 1) {
+                if (c < n - 1 && grid[r][c + 1] == 1 && !rotten[r][c+1]) {
                     count--;
-                    grid[r][c + 1] = 2;
+                    rotten[r][c + 1] = true;
                     q.offer(new int[] { r, c + 1 });
                 }
             }
