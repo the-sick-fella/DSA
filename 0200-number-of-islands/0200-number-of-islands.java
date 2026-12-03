@@ -8,25 +8,25 @@ class Solution {
             for (int j = 0; j < n; j++) {
                 if (grid[i][j] == '1' && !vis[i][j]) {
                     count++;
-                    bfs(grid, m, n, vis, i, j);
+                    dfs(grid, m, n, vis, i, j);
                 }
             }
         }
         return count;
     }
 
-    void bfs(char[][] grid, int m, int n, boolean[][] vis, int i, int j) {
+    void dfs(char[][] grid, int m, int n, boolean[][] vis, int i, int j) {
         vis[i][j] = true;
         if (i > 0 && grid[i - 1][j] == '1' && !vis[i - 1][j])
-            bfs(grid, m, n, vis, i - 1, j);
+            dfs(grid, m, n, vis, i - 1, j);
 
         if (j > 0 && grid[i][j - 1] == '1' && !vis[i][j - 1])
-            bfs(grid, m, n, vis, i, j - 1);
+            dfs(grid, m, n, vis, i, j - 1);
 
         if (i < m - 1 && grid[i + 1][j] == '1' && !vis[i + 1][j])
-            bfs(grid, m, n, vis, i + 1, j);
+            dfs(grid, m, n, vis, i + 1, j);
 
         if (j < n - 1 && grid[i][j + 1] == '1' && !vis[i][j + 1])
-            bfs(grid, m, n, vis, i, j + 1);
+            dfs(grid, m, n, vis, i, j + 1);
     }
 }
