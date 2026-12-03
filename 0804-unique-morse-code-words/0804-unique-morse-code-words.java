@@ -1,12 +1,15 @@
 class Solution {
     public int uniqueMorseRepresentations(String[] words) {
-        String[] morse = new String[]{".-","-...","-.-.","-..",".","..-.","--.","....","..",".---","-.-",".-..","--","-.","---",".--.","--.-",".-.","...","-","..-","...-",".--","-..-","-.--","--.."};
+        String[] morse = new String[] { ".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".---", "-.-",
+                ".-..", "--", "-.", "---", ".--.", "--.-", ".-.", "...", "-", "..-", "...-", ".--", "-..-", "-.--",
+                "--.." };
 
         Set<String> set = new HashSet<>();
-        for(String word : words){
-            StringBuilder sb = new StringBuilder();
-            for(char c : word.toCharArray()){
-                sb.append(morse[c-'a']);
+        StringBuilder sb = new StringBuilder();
+        for (String word : words) {
+            sb.setLength(0);
+            for (char c : word.toCharArray()) {
+                sb.append(morse[c - 'a']);
             }
             set.add(sb.toString());
         }
