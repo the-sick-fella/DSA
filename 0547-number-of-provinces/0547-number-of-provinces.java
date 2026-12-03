@@ -16,7 +16,7 @@ class Solution {
         vis[i] = true;
         int row [] = grid[i];
         for(int j = 0; j<grid.length; j++){
-            if(j!=i && row[j]==1 && !vis[j]) dfs(grid, vis, j);
+            if(row[j]==1 && !vis[j]) dfs(grid, vis, j);
         }
     }
 }
