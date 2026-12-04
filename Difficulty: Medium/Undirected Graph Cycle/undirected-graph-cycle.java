@@ -15,14 +15,13 @@ class Solution {
                      int prev) {
     vis[i] = true;
     for (int nbr : adj.get(i)) {
-      if (prev == nbr)
-        continue;
+      if (prev != nbr) {
+        if (vis[nbr])
+          return true;
 
-      if (vis[nbr])
-        return true;
-
-      if (dfs(adj, vis, nbr, i))
-        return true;
+        if (dfs(adj, vis, nbr, i))
+          return true;
+      }
     }
     return false;
   }
