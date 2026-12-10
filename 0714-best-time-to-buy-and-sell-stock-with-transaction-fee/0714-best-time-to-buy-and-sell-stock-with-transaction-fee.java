@@ -1,21 +1,22 @@
 class Solution {
     public int maxProfit(int[] nums, int fee) {
         int n = nums.length;
-        int bought = 0, sold = 0;
+        int dp[] = new int[2];
+
         for (int i = n - 1; i >= 0; i--) {
-            int currBuy = 0, currSell = 0;
+            int temp[] = new int[2];
+            for (int bought = 0; bought < 2; bought++) {
+                int skip = dp[bought];
+                int engage = 0;
+                if (bought == 1)
+                    engage = nums[i] - fee + dp[0];
+                else
+                    engage = -nums[i] + dp[1];
 
-            int sell = nums[i] - fee + sold;
-            int hold = bought;
-            currBuy = Math.max(sell, hold);
-
-            int buy = -nums[i] + bought;
-            int skip = sold;
-            currSell = Math.max(buy, skip);
-
-            bought = currBuy;
-            sold = currSell;
+                temp[bought] = Math.max(skip, engage);
+            }
+            dp = temp;
         }
-        return sold;
+        return dp[0];
     }
 }
