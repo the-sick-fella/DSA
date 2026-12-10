@@ -1,17 +1,19 @@
 class Solution {
     public int[] arrayChange(int[] nums, int[][] operations) {
-        Map<Integer, Integer> map = new HashMap<>();
+        int [] map = new int[1000001];
+        Arrays.fill(map, -1);
         for(int i = 0; i<nums.length; i++){
-            map.put(nums[i], i);
+            map[nums[i]] = i;
         }
 
         for(int r[]: operations){
-            int val = r[0];
-            int idx = map.get(val);
+            int oldVal = r[0];
+            int newVal = r[1];
+            int idx = map[oldVal];
 
-            nums[idx] = r[1];
-            map.remove(val);
-            map.put(r[1], idx);
+            nums[idx] = newVal;
+            map[oldVal] = -1;
+            map[newVal] = idx;
         }
         return nums;
     }
