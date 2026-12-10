@@ -2,7 +2,6 @@ class Solution {
     public int maxProfit(int[] nums, int fee) {
         int n = nums.length;
         int dp[] = new int[2];
-
         for (int i = n - 1; i >= 0; i--) {
             int temp[] = new int[2];
             for (int bought = 0; bought < 2; bought++) {
