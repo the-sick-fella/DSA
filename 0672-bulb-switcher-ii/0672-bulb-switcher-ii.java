@@ -1,9 +1,9 @@
 class Solution {
     public int flipLights(int n, int presses) {
-        Set<String> set = new HashSet<>();
-        boolean[] bulbs = new boolean[n];
         n = Math.min(n, 6);
         presses = Math.min(presses, 3);
+        Set<String> set = new HashSet<>();
+        boolean[] bulbs = new boolean[n];
         for (int button = 1; button <= 4; button++) {
             getStatus(bulbs, set, n, presses, button);
         }
